@@ -36,3 +36,22 @@ node_modules/
 # Operating system
 .DS_Store
 Thumbs.db
+
+# Build artifacts
+build/
+dist/
+coverage/
+
+# Database backups
+backups/
+*.archive
+*.bson
+*.dump
+
+# Kubernetes local credentials
+kubeconfig
+kubeconfig.yaml
+
+# Terraform crash logs
+crash.log
+crash.*.log

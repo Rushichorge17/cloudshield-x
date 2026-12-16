@@ -1,0 +1,58 @@
+services:
+  mongodb:
+    image: mongo:7.0
+    container_name: cloudshield-mongodb
+    restart: unless-stopped
+    networks:
+      - cloudshield-network
+    volumes:
+      - cloudshield-mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand({ ping: 1 })"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+    
+  backend:
+    image: cloudshield-backend:v1
+    container_name: cloudshield-backend
+    restart: unless-stopped
+    networks:
+      - cloudshield-network
+    env_file:
+      - ./docker/backend/.env
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:5000/api/products').then(res => process.exit(res.status === 200 ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+
+  frontend:
+    image: cloudshield-frontend:v2  
+    container_name: cloudshield-frontend
+    restart: unless-stopped
+    networks:
+      - cloudshield-network
+    ports:
+      - "127.0.0.1:8080:80" 
+    depends_on:
+       backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "-s", "-o", "/dev/null", "http://127.0.0.1:80"]
+      interval: 15s
+      timeout: 5s 
+      retries: 3
+      start_period: 10s
+networks:
+  cloudshield-network:
+    external: true      
+volumes:
+  cloudshield-mongo-data:
+    external: true
+

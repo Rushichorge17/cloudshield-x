@@ -1,0 +1,2 @@
+NAME                                       CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS   CLAIM                                            STORAGECLASS   VOLUMEATTRIBUTESCLASS   REASON   AGE
+pvc-9d6422af-233b-4413-bbd9-ea1e0192cc47   1Gi        RWO            Delete           Bound    cloudshield/mongodb-data-cloudshield-mongodb-0   standard       <unset>                          5d4h

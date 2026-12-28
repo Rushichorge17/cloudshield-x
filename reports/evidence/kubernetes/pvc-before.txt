@@ -1,0 +1,2 @@
+NAME                                 STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+mongodb-data-cloudshield-mongodb-0   Bound    pvc-9d6422af-233b-4413-bbd9-ea1e0192cc47   1Gi        RWO            standard       <unset>                 5d4h

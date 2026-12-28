@@ -1,0 +1,3 @@
+Products: 6
+Users: 4
+Orders: 1

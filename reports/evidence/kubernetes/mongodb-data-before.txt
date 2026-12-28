@@ -1,0 +1,1 @@
+pod "cloudshield-mongodb-0" deleted from cloudshield namespace

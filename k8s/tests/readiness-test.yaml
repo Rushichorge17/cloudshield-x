@@ -1,0 +1,38 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: readiness-test
+  namespace: cloudshield
+  labels:
+    app: readiness-test
+spec:
+  containers:
+    - name: nginx
+      image: nginx:alpine
+      ports:
+        - containerPort: 80
+
+      readinessProbe:
+        exec:
+          command:
+            - cat
+            - /tmp/ready
+        initialDelaySeconds: 5
+        periodSeconds: 5
+        timeoutSeconds: 2
+        failureThreshold: 1
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: readiness-test-service
+  namespace: cloudshield
+spec:
+  type: ClusterIP
+  selector:
+    app: readiness-test
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 80

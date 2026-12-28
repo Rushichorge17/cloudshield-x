@@ -193,3 +193,45 @@ Prerequisites: Docker images, external network, external volume and backend envi
 ### Next Milestone
 
 Kubernetes deployment and orchestration.
+
+## Day 4 — Kubernetes Orchestration and Reliability
+
+### Completed Implementation
+
+- Kubernetes deployment of a three-tier MERN application.
+- Namespace-based resource organization.
+- Frontend and backend Deployments.
+- MongoDB StatefulSet with persistent storage.
+- Internal service discovery and networking.
+- ConfigMap and Secret-based configuration.
+- Liveness and readiness probes.
+- CPU and memory requests and limits.
+- Resource monitoring using Metrics Server.
+- Controlled failure and recovery experiments.
+- Database persistence verification.
+
+### Observed Results
+
+| Metric | Result |
+|---|---|
+| Backend Pod recovery | 11 seconds |
+| Frontend Pod recovery | 12 seconds |
+| Average observed Pod recovery | 11.5 seconds |
+| Database document counts preserved | 11/11 |
+| Application recovery checks | 17/17 |
+| Observed CPU usage | 144m |
+| Observed memory usage | 290Mi |
+
+These results represent controlled local experiments, not production benchmarks.
+
+### Documentation
+
+- [Kubernetes Architecture](docs/architecture/kubernetes-architecture.md)
+- [Deployment Runbook](docs/runbooks/kubernetes-deployment.md)
+- [Troubleshooting Runbook](docs/runbooks/kubernetes-troubleshooting.md)
+- [Recovery Analysis](reports/kubernetes-recovery-analysis.md)
+- [Resource Analysis](reports/kubernetes-resource-analysis.md)
+
+### Next Phase
+
+Implement automated CI/CD pipelines using GitHub Actions, followed by infrastructure automation, GitOps, security scanning and continuous monitoring.
